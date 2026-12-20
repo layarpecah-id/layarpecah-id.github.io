@@ -26,6 +26,8 @@ h1{font-weight:800;font-size:2rem;letter-spacing:.06em;margin-top:10px;text-shad
 .youtube svg{color:var(--coral)}
 .mail:hover,.mail:focus-visible{border-color:var(--gold)}
 .mail svg{color:var(--gold)}
+.lynk:hover,.lynk:focus-visible{border-color:#2EE59D}
+.lynk svg{color:#2EE59D}
 .note{font-size:.72rem;line-height:1.5;opacity:.6;margin-top:22px}
 footer{position:relative;z-index:1;font-size:.72rem;opacity:.5;margin-top:18px}
 @media (prefers-reduced-motion:reduce){.logo{animation:none}.btn{transition:none}}

@@ -38,14 +38,17 @@
 
   // Product gallery switcher on /produk/<slug>/
   var mainImg = document.getElementById('gallery-main-img');
+  var mainWrap = mainImg ? mainImg.parentElement : null;
   var thumbBtns = Array.prototype.slice.call(document.querySelectorAll('.thumb-btn[data-src]'));
   if (mainImg && thumbBtns.length) {
     thumbBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var nextSrc = btn.getAttribute('data-src');
         var nextAlt = btn.getAttribute('data-alt');
+        var isCard = nextSrc && nextSrc.indexOf('card-') !== -1;
         if (nextSrc) mainImg.setAttribute('src', nextSrc);
         if (nextAlt) mainImg.setAttribute('alt', nextAlt);
+        if (mainWrap) mainWrap.classList.toggle('is-card', Boolean(isCard));
         thumbBtns.forEach(function (t) {
           t.setAttribute('aria-pressed', t === btn ? 'true' : 'false');
         });

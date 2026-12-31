@@ -896,6 +896,14 @@ h2 {
   object-fit: cover;
 }
 
+.gallery-main.is-card {
+  background: #0B1220;
+}
+
+.gallery-main.is-card img {
+  object-fit: contain;
+}
+
 .gallery-thumbs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

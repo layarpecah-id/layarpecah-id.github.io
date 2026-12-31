@@ -4,7 +4,7 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Category filter with accessible aria-pressed + atomic live status
+  // Category filter on /produk/
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card[data-category]'));
   var statusEl = document.getElementById('filter-status');
@@ -28,11 +28,30 @@
     }
   }
 
-  chips.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      applyFilter(btn.getAttribute('data-filter') || 'all');
+  if (chips.length && cards.length) {
+    chips.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFilter(btn.getAttribute('data-filter') || 'all');
+      });
     });
-  });
+  }
+
+  // Product gallery switcher on /produk/<slug>/
+  var mainImg = document.getElementById('gallery-main-img');
+  var thumbBtns = Array.prototype.slice.call(document.querySelectorAll('.thumb-btn[data-src]'));
+  if (mainImg && thumbBtns.length) {
+    thumbBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextSrc = btn.getAttribute('data-src');
+        var nextAlt = btn.getAttribute('data-alt');
+        if (nextSrc) mainImg.setAttribute('src', nextSrc);
+        if (nextAlt) mainImg.setAttribute('alt', nextAlt);
+        thumbBtns.forEach(function (t) {
+          t.setAttribute('aria-pressed', t === btn ? 'true' : 'false');
+        });
+      });
+    });
+  }
 
   // Progressive scroll reveal (strictly respects prefers-reduced-motion)
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,14 +73,11 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.05, rootMargin: '0px 0px -16px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -12px 0px' });
 
     reveals.forEach(function (el) {
       observer.observe(el);
     });
     revealVisibleOrAbove();
-    window.addEventListener('hashchange', function () {
-      window.setTimeout(revealVisibleOrAbove, 120);
-    });
   }
 })();
